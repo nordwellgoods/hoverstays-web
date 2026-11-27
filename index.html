@@ -2,121 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Online booking, text reminders and missed-call texts for small businesses, set up and run for you. Hoverstays, Rosario, Argentina.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hoverstays</title>
+<meta name="description" content="Online booking, text reminders and missed-call texts for small businesses, set up and run for you. Hoverstays, Rosario, Argentina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0}img{max-width:100%}
-/* Layout: página de estudio chico, texto a la izquierda, un solo momento fuerte: el teléfono que cuenta la llamada perdida que termina en turno. */
+/* Layout: la web se comporta como el producto. Arriba, una cita de punta a punta (lo que ve la clienta y lo que ve el dueño); abajo, el contacto es una "reserva" de 3 pasos. */
 :root{
-  --paper:#ffffff; --ink:#161616; --soft:#5b5b58; --rule:#e6e5e1; --tint:#f5f4f1;
-  --blue:#1f47d6; --bubble-in:#ecebe7; --bubble-out:#1f47d6; --bubble-out-ink:#ffffff;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --bg:#f7f8f6; --card:#ffffff; --ink:#1a1d1b; --mute:#5f6661; --line:#dfe3df; --soft:#eef1ee;
+  --acc:#136b5a; --acc-ink:#ffffff; --acc-soft:#e2f0ec; --bub-in:#e9ece9; --warn:#b4432f;
+  --display:"Bricolage Grotesque","Figtree",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#111111; --ink:#f1f0ec; --soft:#a3a29d; --rule:#2b2b29; --tint:#1a1a19;
-  --blue:#8aa3ff; --bubble-in:#262624; --bubble-out:#3355e0; --bubble-out-ink:#ffffff; color-scheme:dark}}
+  --bg:#121514; --card:#1b1f1d; --ink:#eef1ee; --mute:#a2aaa5; --line:#2d3330; --soft:#202523;
+  --acc:#4fbfa6; --acc-ink:#0b1714; --acc-soft:#1c322d; --bub-in:#2a302d; --warn:#ef8a74; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#111111; --ink:#f1f0ec; --soft:#a3a29d; --rule:#2b2b29; --tint:#1a1a19;
-  --blue:#8aa3ff; --bubble-in:#262624; --bubble-out:#3355e0; --bubble-out-ink:#ffffff; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  --bg:#121514; --card:#1b1f1d; --ink:#eef1ee; --mute:#a2aaa5; --line:#2d3330; --soft:#202523;
+  --acc:#4fbfa6; --acc-ink:#0b1714; --acc-soft:#1c322d; --bub-in:#2a302d; --warn:#ef8a74; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
 body.es .en, body:not(.es) .es{display:none}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 a{color:inherit}
 p{margin:0}
-h1,h2{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02}
-h1 em,h2 em{font-style:italic;color:var(--blue)}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.03}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+h3{font-size:18px;font-weight:500;letter-spacing:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+.lbl{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 
 /* barra */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;border-bottom:1px solid var(--rule)}
-.word{font:500 24px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
-.bar nav{display:flex;align-items:center;gap:20px;font-size:15px}
-.bar nav a{text-decoration:none;color:var(--soft)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.word{font:700 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}
+.word i{font-style:normal;color:var(--acc)}
+.bar nav{display:flex;align-items:center;gap:18px;font-size:15px}
+.bar nav a{text-decoration:none;color:var(--mute)}
 .bar nav a:hover{color:var(--ink)}
-.lang{display:flex;gap:2px;font-size:14px}
-.lang button{border:0;background:none;font:inherit;color:var(--soft);padding:4px 6px;cursor:pointer;border-radius:4px}
-.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;font-size:13px;padding:6px 10px;cursor:pointer;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* héroe */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding-block:72px 88px}
-.hero-text{display:grid;gap:28px;align-content:start}
-.hero-text .lede{font-size:20px;line-height:1.55;color:var(--soft);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.cta a.main{background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:500}
-.cta a.sub{font-size:15px;color:var(--soft);text-underline-offset:4px}
+.hero{display:grid;gap:22px;padding-block:48px 40px;max-width:760px}
+.hero .lede{font-size:20px;color:var(--mute);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--acc);color:var(--acc-ink);text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.free{font-size:15px;color:var(--mute)}
+.free b{color:var(--ink);font-weight:600}
 
-/* teléfono */
-.phone{justify-self:center;width:100%;max-width:330px;border:1px solid var(--rule);border-radius:38px;padding:12px;background:var(--tint)}
-.screen{background:var(--paper);border-radius:28px;height:600px;display:flex;flex-direction:column;overflow:hidden}
-.screen-top{padding:16px 18px 12px;border-bottom:1px solid var(--rule);text-align:center}
-.screen-top b{display:block;font-weight:600;font-size:15px}
-.screen-top small{color:var(--soft);font-size:12px}
-.thread{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
-.msg{max-width:84%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.38;transition:opacity .35s,transform .35s}
-.thread.anim .msg:not(.on){opacity:0;transform:translateY(8px)}
-.msg.in{align-self:flex-start;background:var(--bubble-in);border-bottom-left-radius:6px}
-.msg.out{align-self:flex-end;background:var(--bubble-out);color:var(--bubble-out-ink);border-bottom-right-radius:6px}
-.msg.sys{align-self:center;background:none;color:var(--soft);font-size:12px;padding:2px 0;text-align:center}
-.msg.sys b{color:#c0392b;font-weight:600}
-.msg u{text-underline-offset:2px}
-.phone-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;font-size:13px;color:var(--soft)}
-.phone-foot button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:500 13px/1 var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start;padding-block:24px 72px}
+.demo > *{min-width:0}
+.demo-head{display:grid;gap:8px;margin-bottom:18px}
+.demo-head p{color:var(--mute);max-width:44ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;padding:12px 14px;border:1px solid transparent;border-radius:12px;background:none;cursor:pointer;position:relative;overflow:hidden}
+.steps button:hover{background:var(--soft)}
+.steps button[aria-current="true"]{background:var(--card);border-color:var(--line)}
+.steps .t{grid-row:span 2;color:var(--mute);padding-top:2px}
+.steps b{font-weight:600}
+.steps small{color:var(--mute);font-size:14px}
+.who{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 6px;border-radius:5px;margin-left:6px;vertical-align:2px;background:var(--soft);color:var(--mute)}
+.who.you{background:var(--acc-soft);color:var(--acc)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc)}
+.steps button[aria-current="true"] .prog.run{animation:fill var(--dur,5s) linear forwards}
+@keyframes fill{to{width:100%}}
+.demo-foot{margin-top:16px;font-size:15px;color:var(--mute)}
+.demo-foot a{color:var(--acc);font-weight:500}
+
+.stage{display:grid;justify-items:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.scr{display:none;width:100%}
+.scr.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}}
+.phone{max-width:340px;margin:0 auto;border:1px solid var(--line);border-radius:34px;padding:10px;background:var(--soft)}
+.ph{background:var(--card);border-radius:26px;height:560px;display:flex;flex-direction:column;overflow:hidden}
+.ph-top{padding:14px 16px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+.ph-top b{display:block;font-weight:600}
+.ph-top small{color:var(--mute);font-size:12px}
+.thread{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px 12px}
+.m{max-width:85%;padding:9px 12px;border-radius:17px;font-size:14px;line-height:1.4}
+.m.out{align-self:flex-start;background:var(--bub-in);border-bottom-left-radius:5px}
+.m.in{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:5px}
+.m.sys{align-self:center;background:none;color:var(--mute);font-size:12px;padding:2px 0;text-align:center}
+.m.sys.miss{color:var(--warn);font-weight:600}
+.m u{text-underline-offset:2px}
+.old{opacity:.45}
+.notif{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:13px;display:grid;gap:2px}
+.notif .lbl{font-size:10px}
+
+/* pagina de reservas dentro del telefono (mismo estilo que el producto) */
+.bk{flex:1;padding:14px;display:grid;gap:10px;align-content:start;font-size:14px;overflow:hidden}
+.bk .url{font:12px var(--mono);color:var(--mute);text-align:center;background:var(--soft);border-radius:8px;padding:6px}
+.bk h4{margin:4px 0 0;font:700 19px/1.2 var(--display)}
+.bk .s{display:flex;justify-content:space-between;padding:9px 11px;border:1px solid var(--line);border-radius:10px}
+.bk .s.sel,.bk .ch.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.bk .s small{color:var(--mute)}
+.bk .chips{display:flex;gap:6px;flex-wrap:wrap}
+.bk .ch{padding:6px 9px;border:1px solid var(--line);border-radius:8px;font:13px var(--mono)}
+.bk .fld{border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.bk .go{background:var(--acc);color:var(--acc-ink);text-align:center;border-radius:10px;padding:10px;font-weight:600}
+
+/* panel del dueño */
+.win{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.win-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.win-top b{font-family:var(--display);font-size:17px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 0}
+.tab{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--mute)}
+.tab.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tablebox{overflow-x:auto;padding:8px 16px 4px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+td.mono{white-space:nowrap}
+tr.new td{background:var(--acc-soft)}
+.st{font:500 12px var(--mono);white-space:nowrap}
+.st.ok{color:var(--acc)}
+.win-foot{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 16px 16px;font-size:13px;color:var(--mute)}
+.win-foot b{color:var(--ink)}
 
 /* secciones */
-section{padding-block:80px;border-top:1px solid var(--rule)}
-.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
-.split > *{min-width:0}
-.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
-.list li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:24px;padding-block:18px;border-bottom:1px solid var(--rule)}
-.list li b{font-weight:600}
-.list li span{color:var(--soft)}
+section{padding-block:72px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.two > *{min-width:0}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:n}
+.how li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding-block:18px;border-bottom:1px solid var(--line)}
+.how li:first-child{border-top:1px solid var(--line)}
+.how li::before{counter-increment:n;content:counter(n);grid-row:span 2;font:700 22px/1 var(--display);color:var(--acc)}
+.how li span{color:var(--mute)}
+.inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:28px;padding:0;list-style:none;font-size:15px}
+.inc li{padding-left:18px;position:relative;color:var(--mute)}
+.inc li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+.inc li b{color:var(--ink);font-weight:600}
 
-.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
-.story > *{min-width:0}
-.story .big{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.35;max-width:30ch}
-.story .big em{font-style:italic;color:var(--blue)}
-.facts{margin-top:24px;color:var(--soft);font-size:15px;max-width:52ch}
+.quote{font:500 clamp(22px,2.6vw,30px)/1.3 var(--display);letter-spacing:-.01em;max-width:30ch}
+.quote mark{background:none;color:var(--acc)}
+.facts{margin-top:18px;color:var(--mute);max-width:54ch}
 
-.letter{max-width:640px;display:grid;gap:20px;font-family:var(--serif);font-size:21px;line-height:1.6}
-.letter .sig{font-style:italic}
-.letter .sig small{display:block;font:15px/1.5 var(--sans);font-style:normal;color:var(--soft);margin-top:4px}
+/* contacto = reserva */
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.book > *{min-width:0}
+.book-side{display:grid;gap:16px}
+.book-side p{color:var(--mute)}
+.direct{display:grid;gap:12px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.direct div{display:grid;gap:4px}
+.direct .v{font:500 18px var(--mono);user-select:all;overflow-wrap:anywhere}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,28px);display:grid;gap:22px}
+.form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.form legend{font:600 16px var(--body);padding:0;margin-bottom:10px}
+.form legend .mono{color:var(--acc);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.opt small{display:block;color:var(--mute);font-size:14px}
+.opt[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--card)}
+.opt .dot{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line)}
+.opt[aria-pressed="true"] .dot{border:5px solid var(--acc)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:16px var(--body);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.err{color:var(--warn);font-size:14px;min-height:1em}
+.done{display:grid;gap:14px}
+.done h3{font:700 22px/1.2 var(--display)}
+.preview{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);white-space:pre-wrap;font-size:15px}
+.preview .lbl{display:block;margin-bottom:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:14px;color:var(--mute)}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:start}
 
-.agency{background:var(--tint);border-radius:20px;padding:36px clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.agency p{color:var(--soft);max-width:60ch;margin-top:10px}
-.agency h2{font-size:clamp(24px,2.6vw,30px)}
-.cta-link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap;justify-self:start}
+.partner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center;background:var(--soft);border-radius:16px;padding:28px clamp(18px,4vw,40px)}
+.partner p{color:var(--mute);max-width:58ch;margin-top:8px}
+.partner h2{font-size:clamp(22px,2.4vw,28px)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 
-.contact{display:grid;gap:22px;justify-items:start}
-.contact .mail{font-family:var(--serif);font-size:clamp(26px,4.4vw,48px);text-decoration:none;border-bottom:1px solid var(--rule);user-select:all;overflow-wrap:anywhere;max-width:100%}
-.contact p{color:var(--soft);max-width:48ch}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:28px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
-
-@media (max-width:820px){
-  .screen{height:auto}
-  .hero,.split,.story{grid-template-columns:1fr;gap:40px}
-  .hero{padding-block:48px 64px}
-  section{padding-block:56px}
-  .list li{grid-template-columns:1fr;gap:4px}
-  .agency{grid-template-columns:1fr}
+@media (max-width:860px){
+  .demo,.two,.book{grid-template-columns:1fr;gap:28px}
+  .stage{position:static;order:-1}
+  .ph{height:500px}
+  .inc{grid-template-columns:1fr}
   .bar nav a.hide-s{display:none}
+  section{padding-block:52px}
 }
-@media (prefers-reduced-motion:reduce){.msg{transition:none}}
+@media (max-width:420px){.row2{grid-template-columns:1fr}.steps button{grid-template-columns:62px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.scr.on{animation:none}.steps button[aria-current="true"] .prog.run{animation:none}}
 </style>
+<style>body{margin:0}</style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="bar">
-    <a class="word" href="#">Hoverstays</a>
+    <a class="word" href="#">hoverstays<i>.</i></a>
     <nav>
-      <a class="hide-s" href="#how"><span class="en">How it works</span><span class="es">Cómo funciona</span></a>
-      <a class="hide-s" href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a>
+      <a class="hide-s" href="#demo"><span class="en">See it work</span><span class="es">Míralo funcionar</span></a>
+      <a class="hide-s" href="#contact"><span class="en">Get a sample</span><span class="es">Pide una muestra</span></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="b-en" aria-pressed="true">EN</button>
         <button type="button" id="b-es" aria-pressed="false">ES</button>
@@ -125,108 +210,266 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   </header>
 
   <div class="hero">
-    <div class="hero-text">
-      <h1><span class="en">The phone rings while your hands are <em>busy</em>.</span><span class="es">El teléfono suena justo cuando tienes las manos <em>ocupadas</em>.</span></h1>
-      <p class="lede"><span class="en">We set up online booking and text messages for small businesses, so that client still ends up on your calendar. Then we keep it running for you.</span><span class="es">Armamos reservas online y mensajes de texto para negocios chicos, para que ese cliente igual termine en tu agenda. Después lo mantenemos funcionando por ti.</span></p>
-      <div class="cta">
-        <a class="main" href="#contact"><span class="en">Ask for a sample</span><span class="es">Pide una muestra</span></a>
-        <a class="sub" href="muestra.html" target="_blank" rel="noopener"><span class="en">See what your clients would see</span><span class="es">Mira lo que verían tus clientes</span></a>
-      </div>
-    </div>
-
-    <div class="phone" aria-label="Example: a missed call that ends in a booking">
-      <div class="screen">
-        <div class="screen-top"><b>Dana</b><small><span class="en">Example · Lily Nails &amp; Spa</span><span class="es">Ejemplo · Lily Nails &amp; Spa</span></small></div>
-        <div class="thread" id="thread">
-          <div class="msg sys"><b><span class="en">Missed call</span><span class="es">Llamada perdida</span></b> · 2:14 PM</div>
-          <div class="msg out"><span class="en">Hi! This is Lily Nails. Sorry we missed your call, we're with a client right now. You can book here: <u>lilynails.com/book</u></span><span class="es">¡Hola! Te escribimos de Lily Nails. Perdón por no atender, estamos con una clienta. Puedes reservar aquí: <u>lilynails.com/book</u></span></div>
-          <div class="msg sys"><span class="en">Dana booked online · 2:16 PM</span><span class="es">Dana reservó online · 2:16 PM</span></div>
-          <div class="msg out"><span class="en">You're booked at Lily Nails for a spa pedicure on Thursday at 10:45 AM. Need to change it? <u>Manage</u></span><span class="es">Tu cita en Lily Nails quedó para el jueves a las 10:45 AM, pedicura spa. ¿Necesitas cambiarla? <u>Gestionar</u></span></div>
-          <div class="msg sys"><span class="en">Wednesday · 6:00 PM</span><span class="es">Miércoles · 6:00 PM</span></div>
-          <div class="msg out"><span class="en">Just a reminder: tomorrow at 10:45 for your spa pedicure. Reply 1 to confirm or 2 to change it.</span><span class="es">Te recordamos tu pedicura mañana a las 10:45. Responde 1 para confirmar o 2 para cambiarla.</span></div>
-          <div class="msg in">1</div>
-          <div class="msg out"><span class="en">Perfect, see you Thursday at 10:45!</span><span class="es">¡Perfecto, te esperamos el jueves a las 10:45!</span></div>
-        </div>
-      </div>
-      <div class="phone-foot"><span><span class="en">Every text here is sent for you</span><span class="es">Cada mensaje sale solo</span></span><button type="button" id="replay"><span class="en">Replay</span><span class="es">Repetir</span></button></div>
+    <h1><span class="en">Your clients book themselves. You keep working.</span><span class="es">Tus clientes reservan solos. Tú sigues trabajando.</span></h1>
+    <p class="lede"><span class="en">We set up a booking page, text reminders and missed-call texts for your business, and we run it for you. You don't configure anything.</span><span class="es">Armamos tu página de reservas, los recordatorios por mensaje y la respuesta a llamadas perdidas, y lo manejamos por ti. No tienes que configurar nada.</span></p>
+    <div class="cta">
+      <a class="btn" href="#contact"><span class="en">Get a free sample</span><span class="es">Pide una muestra gratis</span></a>
+      <span class="free"><span class="en"><b>First month free.</b> No card to start.</span><span class="es"><b>El primer mes es gratis.</b> Sin tarjeta para empezar.</span></span>
     </div>
   </div>
 
-  <section id="how">
-    <div class="split">
-      <h2><span class="en">What we set up, and <em>keep</em> running</span><span class="es">Lo que armamos y <em>mantenemos</em></span></h2>
-      <ul class="list">
-        <li><b><span class="en">A booking page</span><span class="es">Página de reservas</span></b><span><span class="en">Your services, prices and hours, in English and Spanish. No account or password for your clients.</span><span class="es">Tus servicios, precios y horarios, en inglés y en español. Tus clientes no necesitan cuenta ni contraseña.</span></span></li>
-        <li><b><span class="en">Your calendar</span><span class="es">Tu calendario</span></b><span><span class="en">Each booking lands in your Google Calendar and in your client's.</span><span class="es">Cada reserva aparece en tu Google Calendar y en el de tu cliente.</span></span></li>
-        <li><b><span class="en">Reminders</span><span class="es">Recordatorios</span></b><span><span class="en">A confirmation when they book and a text the day before. They answer 1 or 2.</span><span class="es">Una confirmación al reservar y un mensaje el día antes. Responden 1 o 2.</span></span></li>
-        <li><b><span class="en">Missed calls</span><span class="es">Llamadas perdidas</span></b><span><span class="en">If you can't pick up during business hours, the caller gets your booking link by text.</span><span class="es">Si no puedes atender en horario de trabajo, quien llamó recibe tu link de reservas por texto.</span></span></li>
-        <li><b><span class="en">Reviews</span><span class="es">Reseñas</span></b><span><span class="en">The day after the visit, a thank-you with a link to your Google reviews.</span><span class="es">El día después de la visita, un agradecimiento con el link a tus reseñas de Google.</span></span></li>
-        <li><b><span class="en">In your name</span><span class="es">A tu nombre</span></b><span><span class="en">Your calendar, your accounts and your client list stay yours.</span><span class="es">Tu calendario, tus cuentas y tu lista de clientes siguen siendo tuyos.</span></span></li>
-        <li><b><span class="en">Anything else</span><span class="es">Lo que necesites</span></b><span><span class="en">Cost tracking, reports, whatever your business uses. We build it to fit you, within the same plan.</span><span class="es">Seguimiento de costos, reportes, lo que use tu negocio. Lo armamos a tu medida, dentro del mismo plan.</span></span></li>
-      </ul>
+  <div class="demo" id="demo">
+    <div>
+      <div class="demo-head">
+        <span class="lbl"><span class="en">One appointment, start to finish</span><span class="es">Una cita, de punta a punta</span></span>
+        <p><span class="en">An example salon. Tap any step to see what your client sees, and what you see.</span><span class="es">Un salón de ejemplo. Toca cada paso para ver lo que ve tu clienta y lo que ves tú.</span></p>
+      </div>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-i="0"><span class="t mono">Tue 2:14</span><b><span class="en">She calls while you're busy</span><span class="es">Llama y estás ocupada</span><span class="who"><span class="en">client</span><span class="es">clienta</span></span></b><small><span class="en">She gets a text with your booking page right away.</span><span class="es">Le llega al instante un mensaje con tu página de reservas.</span></small><span class="prog"></span></button></li>
+        <li><button type="button" data-i="1"><span class="t mono">Tue 2:15</span><b><span class="en">She books from her phone</span><span class="es">Reserva desde el celular</span><span class="who"><span class="en">client</span><span class="es">clienta</span></span></b><small><span class="en">Service, day, time, name. No account, no password.</span><span class="es">Servicio, día, hora y nombre. Sin cuenta ni contraseña.</span></small><span class="prog"></span></button></li>
+        <li><button type="button" data-i="2"><span class="t mono">Tue 2:16</span><b><span class="en">Confirmation and calendar</span><span class="es">Confirmación y calendario</span><span class="who"><span class="en">client</span><span class="es">clienta</span></span></b><small><span class="en">A text, plus the appointment in her calendar.</span><span class="es">Un mensaje y la cita en su calendario.</span></small><span class="prog"></span></button></li>
+        <li><button type="button" data-i="3"><span class="t mono">Tue 2:16</span><b><span class="en">It shows up on your side</span><span class="es">Aparece de tu lado</span><span class="who you"><span class="en">you</span><span class="es">tú</span></span></b><small><span class="en">In your Google Calendar and your panel. You didn't touch the phone.</span><span class="es">En tu Google Calendar y en tu panel. No tocaste el teléfono.</span></small><span class="prog"></span></button></li>
+        <li><button type="button" data-i="4"><span class="t mono">Wed 6:00</span><b><span class="en">Reminder the day before</span><span class="es">Recordatorio el día antes</span><span class="who"><span class="en">client</span><span class="es">clienta</span></span></b><small><span class="en">She answers 1 to confirm or 2 to change it.</span><span class="es">Responde 1 para confirmar o 2 para cambiarla.</span></small><span class="prog"></span></button></li>
+        <li><button type="button" data-i="5"><span class="t mono">Fri 11:00</span><b><span class="en">Thank you and a review</span><span class="es">Gracias y una reseña</span><span class="who"><span class="en">client</span><span class="es">clienta</span></span></b><small><span class="en">The day after, with the link to your Google reviews.</span><span class="es">Al día siguiente, con el link a tus reseñas de Google.</span></small><span class="prog"></span></button></li>
+      </ol>
+      <p class="demo-foot"><span class="en">Every message goes out on its own. </span><span class="es">Cada mensaje sale solo. </span><a href="muestra.html" target="_blank" rel="noopener"><span class="en">Try the example booking page</span><span class="es">Prueba la página de reservas de ejemplo</span></a></p>
     </div>
-  </section>
+
+    <div class="stage" id="stage" aria-live="polite">
+      <!-- 0 llamada perdida -->
+      <div class="scr phone"><div class="ph">
+        <div class="ph-top"><b>Maple Street Salon</b><small><span class="en">Text message</span><span class="es">Mensaje de texto</span></small></div>
+        <div class="thread">
+          <div class="m sys miss"><span class="en">Missed call</span><span class="es">Llamada perdida</span> · 2:14 PM</div>
+          <div class="m out"><span class="en">Hi, this is Maple Street Salon. Sorry we missed your call, we're with a client right now. You can book here: <u>maplestreetsalon.com/book</u></span><span class="es">Hola, te escribimos de Maple Street Salon. Perdón por no atender, estamos con una clienta. Puedes reservar aquí: <u>maplestreetsalon.com/book</u></span></div>
+        </div>
+      </div></div>
+      <!-- 1 reserva -->
+      <div class="scr phone"><div class="ph">
+        <div class="bk">
+          <div class="url">maplestreetsalon.com/book</div>
+          <h4>Maple Street Salon</h4>
+          <span class="lbl"><span class="en">1 · Service</span><span class="es">1 · Servicio</span></span>
+          <div class="s"><span>Pedicure <small>· 45 min</small></span><span>$35</span></div>
+          <div class="s sel"><span>Gel manicure <small>· 45 min</small></span><span>$38</span></div>
+          <span class="lbl"><span class="en">2 · Thursday, Dec 3</span><span class="es">2 · Jueves 3 de dic.</span></span>
+          <div class="chips"><span class="ch">10:00</span><span class="ch">10:30</span><span class="ch sel">11:00</span><span class="ch">1:30</span><span class="ch">2:00</span></div>
+          <span class="lbl"><span class="en">3 · Your details</span><span class="es">3 · Tus datos</span></span>
+          <div class="fld">Dana R.</div>
+          <div class="fld mono">(555) 201-4478</div>
+          <div class="go"><span class="en">Book</span><span class="es">Reservar</span></div>
+        </div>
+      </div></div>
+      <!-- 2 confirmación -->
+      <div class="scr phone"><div class="ph">
+        <div class="ph-top"><b>Maple Street Salon</b><small><span class="en">Text message</span><span class="es">Mensaje de texto</span></small></div>
+        <div class="notif"><span class="lbl">Google Calendar</span><b>Gel manicure · Maple Street Salon</b><span class="mono"><span class="en">Thu, Dec 3 · 11:00 AM</span><span class="es">jue 3 dic · 11:00 AM</span></span></div>
+        <div class="thread">
+          <div class="m out old"><span class="en">Hi, this is Maple Street Salon. Sorry we missed your call…</span><span class="es">Hola, te escribimos de Maple Street Salon. Perdón por no atender…</span></div>
+          <div class="m sys">2:16 PM</div>
+          <div class="m out"><span class="en">You're booked at Maple Street Salon: gel manicure, Thursday Dec 3 at 11:00 AM. Need to change it? <u>Change or cancel</u></span><span class="es">Tu cita en Maple Street Salon quedó para el jueves 3 de dic. a las 11:00 AM, gel manicure. ¿Necesitas cambiarla? <u>Cambiar o cancelar</u></span></div>
+        </div>
+      </div></div>
+      <!-- 3 panel -->
+      <div class="scr"><div class="win">
+        <div class="win-top"><b>Maple Street Salon</b><span class="mono" style="color:var(--mute)"><span class="en">Your panel</span><span class="es">Tu panel</span></span></div>
+        <div class="tabs"><span class="tab sel"><span class="en">Appointments</span><span class="es">Turnos</span></span><span class="tab"><span class="en">Missed calls</span><span class="es">Llamadas perdidas</span></span><span class="tab"><span class="en">Messages</span><span class="es">Mensajes</span></span><span class="tab"><span class="en">Settings</span><span class="es">Ajustes</span></span></div>
+        <div class="tablebox"><table>
+          <tr><th><span class="en">When</span><span class="es">Cuándo</span></th><th><span class="en">Client</span><span class="es">Cliente</span></th><th><span class="en">Service</span><span class="es">Servicio</span></th><th><span class="en">Status</span><span class="es">Estado</span></th></tr>
+          <tr><td class="mono">Thu 10:00</td><td>Maria L.</td><td>Pedicure</td><td class="st ok"><span class="en">confirmed</span><span class="es">confirmado</span></td></tr>
+          <tr class="new"><td class="mono">Thu 11:00</td><td>Dana R.</td><td>Gel manicure</td><td class="st"><span class="en">new · online</span><span class="es">nuevo · online</span></td></tr>
+          <tr><td class="mono">Thu 1:30</td><td>Kim T.</td><td>Spa pedicure</td><td class="st ok"><span class="en">confirmed</span><span class="es">confirmado</span></td></tr>
+          <tr><td class="mono">Fri 10:30</td><td>Jessica P.</td><td>Full set</td><td class="st"><span class="en">booked</span><span class="es">reservado</span></td></tr>
+        </table></div>
+        <div class="win-foot"><span><b>1</b> <span class="en">missed call texted back today</span><span class="es">llamada perdida respondida hoy</span></span><span><span class="en">Also in your Google Calendar</span><span class="es">También en tu Google Calendar</span></span></div>
+      </div></div>
+      <!-- 4 recordatorio -->
+      <div class="scr phone"><div class="ph">
+        <div class="ph-top"><b>Maple Street Salon</b><small><span class="en">Text message</span><span class="es">Mensaje de texto</span></small></div>
+        <div class="thread">
+          <div class="m out old"><span class="en">You're booked at Maple Street Salon…</span><span class="es">Tu cita en Maple Street Salon quedó…</span></div>
+          <div class="m sys"><span class="en">Wednesday</span><span class="es">Miércoles</span> · 6:00 PM</div>
+          <div class="m out"><span class="en">Reminder: tomorrow at 11:00 AM, gel manicure at Maple Street Salon. Reply 1 to confirm or 2 to change it.</span><span class="es">Te recordamos tu gel manicure mañana a las 11:00 AM en Maple Street Salon. Responde 1 para confirmar o 2 para cambiarla.</span></div>
+          <div class="m in">1</div>
+          <div class="m out"><span class="en">Perfect, see you tomorrow at 11:00!</span><span class="es">¡Perfecto, te esperamos mañana a las 11:00!</span></div>
+        </div>
+      </div></div>
+      <!-- 5 gracias -->
+      <div class="scr phone"><div class="ph">
+        <div class="ph-top"><b>Maple Street Salon</b><small><span class="en">Text message</span><span class="es">Mensaje de texto</span></small></div>
+        <div class="thread">
+          <div class="m out old"><span class="en">Perfect, see you tomorrow at 11:00!</span><span class="es">¡Perfecto, te esperamos mañana a las 11:00!</span></div>
+          <div class="m sys"><span class="en">Friday</span><span class="es">Viernes</span> · 11:00 AM</div>
+          <div class="m out"><span class="en">Thanks for coming in, Dana! If you have a minute, a review helps us a lot: <u>g.page/maplestreetsalon/review</u></span><span class="es">¡Gracias por venir, Dana! Si tienes un minuto, una reseña nos ayuda mucho: <u>g.page/maplestreetsalon/review</u></span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
 
   <section>
-    <div class="story">
-      <h2><span class="en">Where it started</span><span class="es">Dónde empezó</span></h2>
+    <div class="two">
+      <h2><span class="en">How it starts</span><span class="es">Cómo arranca</span></h2>
       <div>
-        <p class="big"><span class="en">Uniq is a hair salon in Rosario. Since March 2026, <em>more than half</em> of its appointments come in online, and the phone has gone quiet.</span><span class="es">Uniq es una peluquería de Rosario. Desde marzo de 2026, <em>más de la mitad</em> de sus turnos entran online, y el teléfono casi no suena.</span></p>
-        <p class="facts"><span class="en">The owner gets back about two hours a day, roughly two more haircuts. We built the same system you'd get.</span><span class="es">El dueño recupera unas dos horas por día, más o menos dos cortes más. Es el mismo sistema que armamos para ti.</span></p>
+        <ol class="how">
+          <li><b><span class="en">You send us your business name</span><span class="es">Nos mandas el nombre de tu negocio</span></b><span><span class="en">Or your website. By text or email, below.</span><span class="es">O tu web. Por mensaje o correo, aquí abajo.</span></span></li>
+          <li><b><span class="en">We build your sample</span><span class="es">Armamos tu muestra</span></b><span><span class="en">With your real services, prices and hours. Usually the same day.</span><span class="es">Con tus servicios, precios y horarios reales. Normalmente el mismo día.</span></span></li>
+          <li><b><span class="en">If you like it, we turn it on</span><span class="es">Si te gusta, lo activamos</span></b><span><span class="en">We change anything you want first. The first month is free.</span><span class="es">Antes cambiamos lo que quieras. El primer mes es gratis.</span></span></li>
+        </ol>
+        <ul class="inc">
+          <li><b><span class="en">English and Spanish.</span><span class="es">Inglés y español.</span></b> <span class="en">Your clients pick the language.</span><span class="es">Tus clientes eligen el idioma.</span></li>
+          <li><b><span class="en">Yours.</span><span class="es">Tuyo.</span></b> <span class="en">Your calendar and your client list stay in your name.</span><span class="es">Tu calendario y tu lista de clientes siguen a tu nombre.</span></li>
+          <li><b><span class="en">One person.</span><span class="es">Una persona.</span></b> <span class="en">You write, the same person answers. No tickets, no meetings.</span><span class="es">Escribes y te responde la misma persona. Sin tickets ni reuniones.</span></li>
+          <li><b><span class="en">More if you need it.</span><span class="es">Más si lo necesitas.</span></b> <span class="en">Reports, cost tracking, whatever your business uses, in the same plan.</span><span class="es">Reportes, control de costos, lo que use tu negocio, en el mismo plan.</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="letter">
-      <p><span class="en">Most booking software hands you a login and a setup guide. We do it the other way around: we build your page from what's already on your website, show it to you working, and change it until it feels like yours.</span><span class="es">La mayoría de los sistemas de reservas te dan un usuario y un manual. Nosotros lo hacemos al revés: armamos tu página con lo que ya está en tu web, te la mostramos funcionando y la cambiamos hasta que la sientas tuya.</span></p>
-      <p><span class="en">After that, if something needs fixing, you write to us and the same person answers. Everything happens by email, so you never have to schedule a call.</span><span class="es">Después, si algo hay que arreglar, nos escribes y te responde la misma persona. Todo es por correo, nunca tienes que agendar una llamada.</span></p>
-      <p class="sig">Santino<small><span class="en">Hoverstays · Rosario, Argentina · Hablamos español</span><span class="es">Hoverstays · Rosario, Argentina · We speak English</span></small></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="agency">
+    <div class="two">
+      <span class="lbl" style="padding-top:10px"><span class="en">Our first client · Rosario, Argentina</span><span class="es">Nuestro primer cliente · Rosario, Argentina</span></span>
       <div>
-        <h2><span class="en">Do you build websites for local businesses?</span><span class="es">¿Haces webs para negocios locales?</span></h2>
-        <p><span class="en">We can run booking for your clients under your brand. You keep the client; we handle the setup and the upkeep.</span><span class="es">Podemos manejar las reservas de tus clientes con tu marca. El cliente sigue siendo tuyo; nosotros hacemos el armado y el mantenimiento.</span></p>
+        <p class="quote"><span class="en">Uniq is a hair salon. Since March 2026, <mark>more than half</mark> of its appointments come in online, and the phone barely rings.</span><span class="es">Uniq es una peluquería. Desde marzo de 2026, <mark>más de la mitad</mark> de sus turnos entran online, y el teléfono casi no suena.</span></p>
+        <p class="facts"><span class="en">The owner gets back about two hours a day, roughly two more haircuts. It's the same system we'd set up for you.</span><span class="es">El dueño recupera unas dos horas por día, más o menos dos cortes más. Es el mismo sistema que armamos para ti.</span></p>
       </div>
-      <a class="cta-link" href="#contact"><span class="en">Write to us →</span><span class="es">Escríbenos →</span></a>
     </div>
   </section>
 
   <section id="contact">
-    <div class="contact">
-      <h2><span class="en">Send us your business name.<br>We'll make you a <em>sample</em>.</span><span class="es">Mándanos el nombre de tu negocio.<br>Te armamos una <em>muestra</em>.</span></h2>
-      <span class="mail">santino@hoverstays.com</span>
-      <p><span class="en">Tell us your business or your website. We reply by email, usually the same day.</span><span class="es">Dinos tu negocio o tu web. Respondemos por correo, normalmente el mismo día.</span></p>
+    <div class="book">
+      <div class="book-side">
+        <h2><span class="en">Book your sample</span><span class="es">Reserva tu muestra</span></h2>
+        <p><span class="en">Three steps, like your clients would do it. We write the message for you; you just send it from your phone or email.</span><span class="es">Tres pasos, como lo harían tus clientes. Te dejamos el mensaje escrito; solo lo mandas desde tu celular o tu correo.</span></p>
+        <div class="direct">
+          <span class="lbl"><span class="en">Or write to us directly</span><span class="es">O escríbenos directo</span></span>
+          <div><span class="small"><span class="en">Text or call</span><span class="es">Mensaje o llamada</span></span><span class="v">+1 (332) 289-0737</span></div>
+          <div><span class="small"><span class="en">Email</span><span class="es">Correo</span></span><span class="v">santino@hoverstays.com</span></div>
+        </div>
+      </div>
+
+      <div class="form" id="form">
+        <div id="f-steps" style="display:grid;gap:22px">
+          <fieldset>
+            <legend><span class="mono">1</span><span class="en">What would you like?</span><span class="es">¿Qué necesitas?</span></legend>
+            <div class="opts" id="o-what">
+              <button type="button" class="opt" data-v="sample" aria-pressed="true"><span><span class="en">A free sample for my business</span><span class="es">Una muestra gratis para mi negocio</span><small><span class="en">Your booking page, built with your services</span><span class="es">Tu página de reservas, armada con tus servicios</span></small></span><span class="dot"></span></button>
+              <button type="button" class="opt" data-v="question" aria-pressed="false"><span><span class="en">A question</span><span class="es">Una pregunta</span><small><span class="en">About how it works, or the price</span><span class="es">Sobre cómo funciona o el precio</span></small></span><span class="dot"></span></button>
+              <button type="button" class="opt" data-v="partner" aria-pressed="false"><span><span class="en">I work with salons and spas</span><span class="es">Trabajo con salones y spas</span><small><span class="en">Web designers, schools, suppliers</span><span class="es">Diseñadores web, escuelas, proveedores</span></small></span><span class="dot"></span></button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">2</span><span class="en">Your business</span><span class="es">Tu negocio</span></legend>
+            <div class="row2">
+              <label for="c-name"><span class="en">Business name</span><span class="es">Nombre del negocio</span><input id="c-name" autocomplete="organization"></label>
+              <label for="c-web"><span class="en">Website or city</span><span class="es">Web o ciudad</span><input id="c-web" autocomplete="url"></label>
+            </div>
+            <label for="c-note" id="l-note" hidden><span class="en">Your question</span><span class="es">Tu pregunta</span><textarea id="c-note"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">3</span><span class="en">How should we answer?</span><span class="es">¿Cómo te respondemos?</span></legend>
+            <div class="row2" id="o-how">
+              <button type="button" class="opt" data-v="sms" aria-pressed="true"><span><span class="en">Text message</span><span class="es">Mensaje de texto</span><small><span class="en">We reply to your number</span><span class="es">Te respondemos a tu número</span></small></span><span class="dot"></span></button>
+              <button type="button" class="opt" data-v="mail" aria-pressed="false"><span><span class="en">Email</span><span class="es">Correo</span><small><span class="en">We reply to your email</span><span class="es">Te respondemos al correo</span></small></span><span class="dot"></span></button>
+            </div>
+          </fieldset>
+          <div style="display:grid;gap:8px">
+            <button type="button" class="btn" id="c-go"><span class="en">Write my message</span><span class="es">Escribir mi mensaje</span></button>
+            <p class="err" id="c-err"></p>
+          </div>
+        </div>
+
+        <div class="done" id="f-done" hidden>
+          <span class="lbl"><span class="en">Your message is ready</span><span class="es">Tu mensaje está listo</span></span>
+          <h3 id="d-title"></h3>
+          <div class="preview"><span class="lbl" id="d-to"></span><span id="d-msg"></span></div>
+          <div class="acts">
+            <a class="btn" id="d-open" href="#"></a>
+            <button type="button" class="btn ghost" id="d-copy"><span class="en">Copy message</span><span class="es">Copiar mensaje</span></button>
+          </div>
+          <p class="small" id="d-note"></p>
+          <button type="button" class="linkbtn" id="d-back"><span class="en">Change something</span><span class="es">Cambiar algo</span></button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer><span>Hoverstays</span><span>Rosario, Argentina</span></footer>
+  <section>
+    <div class="partner">
+      <div>
+        <h2><span class="en">Do you work with salons, spas or groomers?</span><span class="es">¿Trabajas con salones, spas o peluquerías de mascotas?</span></h2>
+        <p><span class="en">Web designers, beauty schools, suppliers: recommend us to the businesses you know. You get 20% of every monthly payment for as long as they stay.</span><span class="es">Diseñadores web, escuelas de belleza, proveedores: recomiéndanos a los negocios que conoces. Te llevas el 20% de cada pago mensual mientras sigan con nosotros.</span></p>
+      </div>
+      <a class="btn ghost" href="#contact" id="p-go"><span class="en">Write to us</span><span class="es">Escríbenos</span></a>
+    </div>
+  </section>
+
+  <footer><span>Hoverstays · Rosario, Argentina</span><span><span class="en">Hablamos español</span><span class="es">We speak English</span></span></footer>
 </div>
+
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var l='en';
-  try{var g=localStorage.getItem('hvlang');if(g==='en'||g==='es')l=g;else if((navigator.language||'').toLowerCase().indexOf('es')===0)l='es';}catch(e){}
-  function set(x){l=x;document.body.classList.toggle('es',x==='es');document.documentElement.lang=x;
+  var L='en';
+  try{var g=localStorage.getItem('hvlang');if(g==='en'||g==='es')L=g;else if((navigator.language||'').toLowerCase().indexOf('es')===0)L='es';}catch(e){}
+  function lang(x){L=x;document.body.classList.toggle('es',x==='es');document.documentElement.lang=x;
     $('b-en').setAttribute('aria-pressed',x==='en');$('b-es').setAttribute('aria-pressed',x==='es');
-    try{localStorage.setItem('hvlang',x);}catch(e){}}
-  $('b-en').onclick=function(){set('en')};$('b-es').onclick=function(){set('es')};set(l);
+    try{localStorage.setItem('hvlang',x);}catch(e){}
+    if(!$('f-done').hidden)ready();}
+  $('b-en').onclick=function(){lang('en')};$('b-es').onclick=function(){lang('es')};
 
-  var msgs=[].slice.call(document.querySelectorAll('#thread .msg')),timers=[];
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function play(){
-    timers.forEach(clearTimeout);timers=[];
-    if(still)return;
-    $('thread').classList.add('anim');msgs.forEach(function(m){m.classList.remove('on')});
-    msgs.forEach(function(m,i){timers.push(setTimeout(function(){m.classList.add('on')},500+i*1100))});
+  /* demo paso a paso */
+  var btns=[].slice.call(document.querySelectorAll('#steps button')),scr=[].slice.call(document.querySelectorAll('#stage .scr'));
+  var cur=0,timer=null,auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),DUR=5200;
+  function show(i,keep){cur=i;btns.forEach(function(b,k){b.setAttribute('aria-current',k===i);var p=b.querySelector('.prog');p.classList.remove('run');void p.offsetWidth;if(k===i&&auto&&keep)p.classList.add('run');});
+    scr.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    clearTimeout(timer);if(auto&&keep)timer=setTimeout(function(){show((cur+1)%btns.length,true)},DUR);}
+  document.documentElement.style.setProperty('--dur',DUR+'ms');
+  btns.forEach(function(b,k){b.onclick=function(){auto=false;show(k,false)}});
+
+  /* contacto como reserva */
+  var what='sample',how='sms',NUM='+13322890737',MAIL='santino@hoverstays.com';
+  function pick(box,set){[].slice.call($(box).querySelectorAll('.opt')).forEach(function(o){o.onclick=function(){
+    [].slice.call($(box).querySelectorAll('.opt')).forEach(function(x){x.setAttribute('aria-pressed',x===o)});set(o.dataset.v);};});}
+  pick('o-what',function(v){what=v;$('l-note').hidden=(v!=='question');});
+  pick('o-how',function(v){how=v;});
+  $('p-go').addEventListener('click',function(){var o=document.querySelector('#o-what [data-v="partner"]');o.click();});
+  var T={
+    en:{need:'Write your business name so we know who you are.',
+      sample:function(n,w){return 'Hi Santino, I\'d like a free sample booking page for '+n+(w?' ('+w+')':'')+'.'},
+      question:function(n,w,q){return 'Hi Santino, this is '+n+(w?' ('+w+')':'')+'. '+(q||'I have a question about how it works.')},
+      partner:function(n,w){return 'Hi Santino, I\'m with '+n+(w?' ('+w+')':'')+'. We work with salons and spas and I\'d like to know more about recommending you.'},
+      tS:'Send it as a text', tM:'Send it by email', oS:'Open Messages', oM:'Open email', to:'To', sub:'Sample for ',subQ:'Question from ',
+      nS:'Nothing is sent until you press send. If the button doesn\'t open your messages, copy the text and send it to +1 (332) 289-0737. We reply to the number you write from.',
+      nM:'Nothing is sent until you press send. If the button doesn\'t open your email, copy the text and send it to santino@hoverstays.com.',copied:'Copied'},
+    es:{need:'Escribe el nombre de tu negocio para saber quién eres.',
+      sample:function(n,w){return 'Hola Santino, me gustaría una muestra gratis de la página de reservas para '+n+(w?' ('+w+')':'')+'.'},
+      question:function(n,w,q){return 'Hola Santino, te escribo de '+n+(w?' ('+w+')':'')+'. '+(q||'Tengo una pregunta sobre cómo funciona.')},
+      partner:function(n,w){return 'Hola Santino, te escribo de '+n+(w?' ('+w+')':'')+'. Trabajamos con salones y spas y me gustaría saber más sobre recomendarlos.'},
+      tS:'Mándalo por mensaje', tM:'Mándalo por correo', oS:'Abrir Mensajes', oM:'Abrir correo', to:'Para', sub:'Muestra para ',subQ:'Pregunta de ',
+      nS:'No se manda nada hasta que tocas enviar. Si el botón no abre tus mensajes, copia el texto y mándalo al +1 (332) 289-0737. Te respondemos al número desde el que escribes.',
+      nM:'No se manda nada hasta que tocas enviar. Si el botón no abre tu correo, copia el texto y mándalo a santino@hoverstays.com.',copied:'Copiado'}};
+  var msg='';
+  function ready(){
+    var t=T[L],n=$('c-name').value.trim(),w=$('c-web').value.trim(),q=$('c-note').value.trim();
+    msg=t[what](n,w,q);
+    $('d-title').textContent=how==='sms'?t.tS:t.tM;
+    $('d-to').textContent=t.to+': '+(how==='sms'?'+1 (332) 289-0737':MAIL);
+    $('d-msg').textContent=msg;
+    $('d-open').textContent=how==='sms'?t.oS:t.oM;
+    $('d-open').href=how==='sms'?('sms:'+NUM+'?&body='+encodeURIComponent(msg))
+      :('mailto:'+MAIL+'?subject='+encodeURIComponent((what==='question'?t.subQ:t.sub)+n)+'&body='+encodeURIComponent(msg));
+    $('d-note').textContent=how==='sms'?t.nS:t.nM;
   }
-  $('replay').onclick=play;
-  play();
+  $('c-go').onclick=function(){
+    if(!$('c-name').value.trim()){$('c-err').textContent=T[L].need;$('c-name').focus();return;}
+    $('c-err').textContent='';ready();$('f-steps').hidden=true;$('f-done').hidden=false;$('d-open').focus();};
+  $('d-back').onclick=function(){$('f-done').hidden=true;$('f-steps').hidden=false;};
+  $('d-copy').onclick=function(){var b=this;
+    function sel(){var r=document.createRange();r.selectNodeContents($('d-msg'));var s=getSelection();s.removeAllRanges();s.addRange(r);}
+    try{navigator.clipboard.writeText(msg).then(function(){b.textContent=T[L].copied},sel);}catch(e){sel();}};
+
+  lang(L);show(0,true);
 })();
 </script>
-
 </body>
 </html>
