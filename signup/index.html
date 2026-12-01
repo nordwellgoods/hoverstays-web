@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Start your free month · Hoverstays</title>
+<meta name="description" content="Tell us about your business and we set up your booking page. The first month is free.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --card:#ffffff; --ink:#1a1d1b; --mute:#5f6661; --line:#dfe3df; --soft:#eef1ee;
+  --acc:#136b5a; --acc-ink:#ffffff; --acc-soft:#e2f0ec; --warn:#b4432f;
+  --display:"Bricolage Grotesque","Figtree",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121514; --card:#1b1f1d; --ink:#eef1ee; --mute:#a2aaa5; --line:#2d3330; --soft:#202523;
+  --acc:#4fbfa6; --acc-ink:#0b1714; --acc-soft:#1c322d; --warn:#ef8a74; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121514; --card:#1b1f1d; --ink:#eef1ee; --mute:#a2aaa5; --line:#2d3330; --soft:#202523;
+  --acc:#4fbfa6; --acc-ink:#0b1714; --acc-soft:#1c322d; --warn:#ef8a74; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+body.es .en, body:not(.es) .es{display:none}
+a{color:inherit}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+h2{font-size:21px;line-height:1.2}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.word{font:700 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}
+.word i{font-style:normal;color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lbl{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.intro{display:grid;gap:14px;padding-block:28px 24px}
+.intro p{margin:0;color:var(--mute);font-size:18px;max-width:52ch}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.promise div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.promise b{display:block;font-family:var(--display);font-size:17px}
+form{display:grid;gap:16px;padding-bottom:64px}
+.fs{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px;margin:0;display:grid;gap:14px;min-width:0}
+.fs .step{margin-bottom:2px}
+.step{display:flex;align-items:baseline;gap:10px}
+.step .n{font:500 12px/1 var(--mono);color:var(--acc)}
+.help{font-size:14.5px;color:var(--mute);margin:-6px 0 0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.choice{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:400;background:var(--bg)}
+.opt input{margin-top:4px;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt b{display:block;font-weight:600}
+.hours{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;align-items:center;font-size:15px}
+.day label.d{display:flex;gap:8px;align-items:center;font-weight:500}
+.day input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
+.day select{padding:8px 10px;font-size:15px}
+.day.off select{opacity:.35}
+.pay{background:var(--acc-soft);border-radius:12px;padding:14px 16px;font-size:15.5px;display:grid;gap:6px}
+.pay b{font-family:var(--display);font-size:19px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.agree input{margin-top:5px;accent-color:var(--acc);width:18px;height:18px}
+.btn{border:0;cursor:pointer;background:var(--acc);color:var(--acc-ink);padding:15px 22px;border-radius:12px;font:600 17px var(--body);width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--warn);font-size:15px;min-height:1em;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none;padding-block:40px 80px;gap:14px}
+.done.on{display:grid}
+.done p{margin:0;color:var(--mute);font-size:18px;max-width:52ch}
+.foot{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mute)}
+@media (max-width:620px){.row,.promise{grid-template-columns:1fr}.day{grid-template-columns:80px 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="word" href="/">hoverstays<i>.</i></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="b-en" aria-pressed="true">EN</button>
+      <button type="button" id="b-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <section class="intro" id="intro">
+    <span class="lbl"><span class="en">Start your free month</span><span class="es">Empieza tu mes gratis</span></span>
+    <h1><span class="en">Tell us about your business. We build the rest.</span><span class="es">Cuéntanos de tu negocio. Nosotros armamos el resto.</span></h1>
+    <p><span class="en">This takes about five minutes. With it we set up your booking page, your text reminders and your calendar, and send you a preview before anything goes live.</span><span class="es">Te lleva unos cinco minutos. Con esto armamos tu página de reservas, tus recordatorios por mensaje y tu calendario, y te mandamos una vista previa antes de activar nada.</span></p>
+    <div class="promise">
+      <div><b><span class="en">First month free</span><span class="es">Primer mes gratis</span></b><span class="en">Nothing is charged until it ends.</span><span class="es">No se cobra nada hasta que termine.</span></div>
+      <div><b><span class="en">No commitment</span><span class="es">Sin compromiso</span></b><span class="en">If it isn't for you, you cancel. No problem.</span><span class="es">Si no es para ti, cancelas. Sin problema.</span></div>
+      <div><b><span class="en">We do the setup</span><span class="es">Lo armamos nosotros</span></b><span class="en">You don't configure anything.</span><span class="es">No tienes que configurar nada.</span></div>
+    </div>
+  </section>
+
+  <form id="f" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website_url_2" tabindex="-1" autocomplete="off"></label></div>
+
+    <section class="fs">
+      <div class="step"><span class="n">01</span><h2><span class="en">About you</span><span class="es">Sobre ti</span></h2></div>
+      <div class="row">
+        <label><span class="en">First name</span><span class="es">Nombre</span><input type="text" name="first_name" autocomplete="given-name" required></label>
+        <label><span class="en">Last name</span><span class="es">Apellido</span><input type="text" name="last_name" autocomplete="family-name" required></label>
+      </div>
+      <div class="row">
+        <label><span class="en">Email</span><span class="es">Correo</span><input type="email" name="email" autocomplete="email" required></label>
+        <label><span class="en">Your mobile</span><span class="es">Tu celular</span> <small><span class="en">Optional. Only to reach you about your page.</span><span class="es">Opcional. Solo para hablar de tu página.</span></small><input type="tel" name="mobile" autocomplete="tel"></label>
+      </div>
+    </section>
+
+    <section class="fs">
+      <div class="step"><span class="n">02</span><h2><span class="en">Your business</span><span class="es">Tu negocio</span></h2></div>
+      <div class="row">
+        <label><span class="en">Business name</span><span class="es">Nombre del negocio</span><input type="text" name="business" autocomplete="organization" required></label>
+        <label><span class="en">Website</span><span class="es">Página web</span> <small><span class="en">If you have one</span><span class="es">Si tienes</span></small><input type="text" name="website" inputmode="url"></label>
+      </div>
+      <div class="row">
+        <label><span class="en">Address where clients come</span><span class="es">Dirección donde te visitan</span> <small><span class="en">Or city and state if you go to them</span><span class="es">O ciudad y estado si vas tú</span></small><input type="text" name="address" autocomplete="street-address"></label>
+        <label><span class="en">Business phone</span><span class="es">Teléfono del negocio</span> <small><span class="en">The number clients call</span><span class="es">El número al que llaman tus clientes</span></small><input type="tel" name="business_phone"></label>
+      </div>
+      <div class="row">
+        <label><span class="en">Do you go to clients?</span><span class="es">¿Vas a domicilio?</span>
+          <select name="house_calls"><option value="no">No, they come to me / Vienen a mí</option><option value="yes">I go to them / Voy yo</option><option value="both">Both / Las dos</option></select></label>
+        <label><span class="en">Clients you can take at the same time</span><span class="es">Clientes que atiendes a la vez</span>
+          <select name="capacity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6+</option></select></label>
+      </div>
+    </section>
+
+    <section class="fs">
+      <div class="step"><span class="n">03</span><h2><span class="en">Your services</span><span class="es">Tus servicios</span></h2></div>
+      <div class="choice">
+        <label class="opt"><input type="radio" name="services_from" value="website" checked><span><b><span class="en">Take them from my website</span><span class="es">Tómenlos de mi web</span></b><span class="en">We copy names, prices and lengths from your site and you check them in the preview.</span><span class="es">Copiamos nombres, precios y duración de tu web y tú los revisas en la vista previa.</span></span></label>
+        <label class="opt"><input type="radio" name="services_from" value="list"><span><b><span class="en">I'll write them here</span><span class="es">Los escribo aquí</span></b><span class="en">One per line: name, how long it takes, price.</span><span class="es">Uno por línea: nombre, cuánto dura, precio.</span></span></label>
+      </div>
+      <label id="svc-box" hidden><span class="en">Services</span><span class="es">Servicios</span>
+        <textarea name="services" placeholder="Gel manicure, 45 min, $40&#10;Lash fill, 60 min, $75"></textarea></label>
+    </section>
+
+    <section class="fs">
+      <div class="step"><span class="n">04</span><h2><span class="en">Your hours</span><span class="es">Tus horarios</span></h2></div>
+      <p class="help"><span class="en">Only these times can be booked. You can change them anytime.</span><span class="es">Solo se puede reservar en estos horarios. Los cambias cuando quieras.</span></p>
+      <div class="hours" id="hours"></div>
+    </section>
+
+    <section class="fs">
+      <div class="step"><span class="n">05</span><h2><span class="en">A few details</span><span class="es">Unos detalles</span></h2></div>
+      <div class="row">
+        <label><span class="en">Google Calendar to use</span><span class="es">Google Calendar a usar</span> <small><span class="en">Your Gmail. Leave empty and we create one.</span><span class="es">Tu Gmail. Si lo dejas vacío, creamos uno.</span></small><input type="email" name="calendar_email"></label>
+        <label><span class="en">Booking page language</span><span class="es">Idioma de la página</span>
+          <select name="page_language"><option value="en">English</option><option value="es">Español</option><option value="both">English + Español</option></select></label>
+      </div>
+      <label><span class="en">Anything we should know?</span><span class="es">¿Algo que debamos saber?</span> <small><span class="en">Optional. Days you never work, breaks, rules for new clients…</span><span class="es">Opcional. Días que nunca trabajas, descansos, reglas para clientes nuevos…</span></small>
+        <textarea name="notes" style="min-height:90px"></textarea></label>
+    </section>
+
+    <section class="fs">
+      <div class="step"><span class="n">06</span><h2><span class="en">Payment</span><span class="es">Pago</span></h2></div>
+      <div class="pay">
+        <b><span class="en">$0 today. $0 for the first month.</span><span class="es">$0 hoy. $0 el primer mes.</span></b>
+        <span class="en">After your free month it's $199 a month, everything included. Try it for the month: if you'd rather not keep it, just tell us and we cancel it, no problem.</span><span class="es">Después del mes gratis son $199 por mes, todo incluido. Pruébalo el mes: si prefieres no seguir, nos avisas y lo damos de baja, sin problema.</span>
+      </div>
+      <div class="choice">
+        <span style="font-size:14.5px;font-weight:500"><span class="en">How would you like to pay after the free month?</span><span class="es">¿Cómo prefieres pagar después del mes gratis?</span></span>
+        <label class="opt"><input type="radio" name="payment_method" value="paypal" checked><span><b>PayPal</b><span class="en">With your PayPal account or any card through PayPal.</span><span class="es">Con tu cuenta de PayPal o con cualquier tarjeta a través de PayPal.</span></span></label>
+        <label class="opt"><input type="radio" name="payment_method" value="card"><span><b><span class="en">Credit or debit card</span><span class="es">Tarjeta de crédito o débito</span></b><span class="en">We send you a secure payment page before the first charge.</span><span class="es">Te mandamos una página de pago segura antes del primer cobro.</span></span></label>
+      </div>
+      <p class="help" style="margin:0"><span class="en">We never ask for card numbers on this page. You'll set up the payment yourself on PayPal's secure page before your free month ends.</span><span class="es">Nunca te pedimos números de tarjeta en esta página. El pago lo configuras tú en la página segura de PayPal antes de que termine tu mes gratis.</span></p>
+    </section>
+
+    <label class="agree"><input type="checkbox" name="agree" required><span><span class="en">Set up my booking page with this information. I understand nothing is charged during the first month.</span><span class="es">Armen mi página de reservas con estos datos. Entiendo que no se cobra nada durante el primer mes.</span></span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit"><span class="en">Start my free month</span><span class="es">Empezar mi mes gratis</span></button>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <span class="lbl"><span class="en">All set</span><span class="es">Listo</span></span>
+    <h1><span class="en">Thank you. We're on it.</span><span class="es">Gracias. Ya nos ponemos con esto.</span></h1>
+    <p><span class="en">We'll build your page and email you a preview within one business day. Nothing goes live until you say it looks right, and nothing is charged during your first month.</span><span class="es">Armamos tu página y te mandamos una vista previa por correo en un día hábil. No se activa nada hasta que nos digas que está bien, y no se cobra nada durante tu primer mes.</span></p>
+  </section>
+
+  <footer class="foot">Hoverstays · Rosario, Argentina · <a href="/">hoverstays.com</a></footer>
+</div>
+<script>
+(function(){
+  var ENDPOINT="https://desktop-7sa35lg.tail512af4.ts.net/alta";
+  var b=document.body, en=document.getElementById("b-en"), es=document.getElementById("b-es");
+  function lang(l){ b.classList.toggle("es",l==="es"); document.documentElement.lang=l; en.setAttribute("aria-pressed",l!=="es"); es.setAttribute("aria-pressed",l==="es"); try{localStorage.setItem("hs-lang",l)}catch(e){} }
+  en.onclick=function(){lang("en")}; es.onclick=function(){lang("es")};
+  var q=new URLSearchParams(location.search), l0=q.get("lang"); if(!l0){try{l0=localStorage.getItem("hs-lang")}catch(e){}} lang(l0==="es"?"es":"en");
+  var f=document.getElementById("f");
+  ["business","website","email","first_name"].forEach(function(k){var v=q.get(k); if(v&&f.elements[k]) f.elements[k].value=v;});
+
+  // horarios
+  var D=[["mon","Mon","Lun"],["tue","Tue","Mar"],["wed","Wed","Mié"],["thu","Thu","Jue"],["fri","Fri","Vie"],["sat","Sat","Sáb"],["sun","Sun","Dom"]];
+  var T=[]; for(var h=6;h<=23;h++){for(var m=0;m<60;m+=30){var hh=((h+11)%12)+1, ap=h<12?"AM":"PM"; T.push([("0"+h).slice(-2)+":"+(m?"30":"00"), hh+":"+(m?"30":"00")+" "+ap]);}}
+  function sel(name,def){var s='<select name="'+name+'">'; T.forEach(function(t){s+='<option value="'+t[0]+'"'+(t[0]===def?" selected":"")+'>'+t[1]+'</option>'}); return s+'</select>';}
+  var H=document.getElementById("hours");
+  D.forEach(function(d,i){
+    var on=i>=1&&i<=5, r=document.createElement("div"); r.className="day"+(on?"":" off");
+    r.innerHTML='<label class="d"><input type="checkbox" name="open_'+d[0]+'"'+(on?" checked":"")+'><span class="en">'+d[1]+'</span><span class="es">'+d[2]+'</span></label>'+sel("from_"+d[0],"10:00")+sel("to_"+d[0],"19:00");
+    r.querySelector("input").onchange=function(){r.classList.toggle("off",!this.checked)};
+    H.appendChild(r);
+  });
+
+  var box=document.getElementById("svc-box");
+  f.querySelectorAll('input[name=services_from]').forEach(function(x){x.onchange=function(){box.hidden=f.elements.services_from.value!=="list"}});
+
+  var err=document.getElementById("err"), go=document.getElementById("go");
+  function msg(e,s){err.textContent=b.classList.contains("es")?s:e}
+  f.onsubmit=function(ev){
+    ev.preventDefault(); err.textContent="";
+    var E=f.elements;
+    if(!E.first_name.value.trim()||!E.last_name.value.trim()) return msg("Please add your first and last name.","Falta tu nombre y apellido.");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(E.email.value.trim())) return msg("Please check your email.","Revisa tu correo.");
+    if(!E.business.value.trim()) return msg("Please add your business name.","Falta el nombre del negocio.");
+    if(E.services_from.value==="website"&&!E.website.value.trim()) return msg("Add your website, or choose to write your services here.","Agrega tu web, o elige escribir tus servicios aquí.");
+    if(E.services_from.value==="list"&&!E.services.value.trim()) return msg("Please list your services.","Escribe tus servicios.");
+    if(!E.agree.checked) return msg("Please tick the box to continue.","Marca la casilla para continuar.");
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=v});
+    d.hours={}; D.forEach(function(x){d.hours[x[0]]=E["open_"+x[0]].checked?[E["from_"+x[0]].value,E["to_"+x[0]].value]:null});
+    D.forEach(function(x){delete d["open_"+x[0]];delete d["from_"+x[0]];delete d["to_"+x[0]]});
+    d.form_language=b.classList.contains("es")?"es":"en";
+    go.disabled=true;
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok) throw 0; return r.json()})
+      .then(function(){f.style.display="none";document.getElementById("intro").style.display="none";var dn=document.getElementById("done");dn.classList.add("on");window.scrollTo(0,0)})
+      .catch(function(){go.disabled=false;msg("Something went wrong sending this. Please try again, or email santino@hoverstays.com.","No se pudo enviar. Prueba de nuevo, o escribe a santino@hoverstays.com.")});
+  };
+})();
+</script>
+</body>
+</html>
